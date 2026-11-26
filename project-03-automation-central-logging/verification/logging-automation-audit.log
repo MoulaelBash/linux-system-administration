@@ -1,0 +1,46 @@
+=== Central Syslog TCP Listener (514/tcp) ===
+tcp   LISTEN 0      25           0.0.0.0:514        0.0.0.0:*    users:(("rsyslogd",pid=6865,fd=4))                       
+tcp   LISTEN 0      25              [::]:514           [::]:*    users:(("rsyslogd",pid=6865,fd=5))                       
+=== SELinux Syslog Port Context ===
+syslogd_port_t                 tcp      514, 601, 20514
+syslogd_port_t                 udp      514, 601, 20514
+=== Central Log Directory Tree (/var/log/remote) ===
+/var/log/remote/rhel-app/anacron.log
+/var/log/remote/rhel-app/CROND.log
+/var/log/remote/rhel-app/cupsd.log
+/var/log/remote/rhel-app/insights-client.log
+/var/log/remote/rhel-app/NetworkManager.log
+/var/log/remote/rhel-app/nfsrahead.log
+/var/log/remote/rhel-app/PackageKit.log
+/var/log/remote/rhel-app/portfolio-test.log
+/var/log/remote/rhel-app/rsyslogd.log
+/var/log/remote/rhel-app/run-parts.log
+/var/log/remote/rhel-app/setroubleshoot.log
+/var/log/remote/rhel-app/systemd.log
+/var/log/remote/rhel-app/systemd-rc-local-generator.log
+/var/log/remote/rhel-app/webapp-healthcheck.log
+/var/log/remote/rhel-storage/CROND.log
+/var/log/remote/rhel-storage/NetworkManager.log
+/var/log/remote/rhel-storage/PackageKit.log
+/var/log/remote/rhel-storage/rsyslogd.log
+/var/log/remote/rhel-storage/run-parts.log
+/var/log/remote/rhel-storage/storage-verify.log
+/var/log/remote/rhel-storage/systemd.log
+=== Sample Incoming Healthcheck & Storage Logs ===
+==> /var/log/remote/rhel-app/webapp-healthcheck.log <==
+Nov 26 08:59:26 rhel-app webapp-healthcheck[7060]: OK: httpd active and HTTP 8080 responding on rhel-app.lab.local
+Nov 26 08:59:26 rhel-app webapp-healthcheck[7062]: OK: /mnt/shared NFS automount reachable
+Nov 26 09:04:27 rhel-app webapp-healthcheck[7119]: OK: httpd active and HTTP 8080 responding on rhel-app.lab.local
+Nov 26 09:04:27 rhel-app webapp-healthcheck[7121]: OK: /mnt/shared NFS automount reachable
+
+==> /var/log/remote/rhel-storage/storage-verify.log <==
+Nov 26 08:59:10 rhel-storage storage-verify[7000]: Central syslog verification from rhel-storage.lab.local
+=== Active Systemd Timer Status (rhel-app) ===
+NEXT                            LEFT LAST                              PASSED UNIT                     ACTIVATES
+Thu 2026-11-26 09:09:27 GMT 2min 19s Thu 2026-11-26 09:04:27 GMT 2min 40s ago webapp-healthcheck.timer webapp-healthcheck.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+=== NFS Backup Archive Verification (/mnt/shared/backups) ===
+total 8.0K
+-rw-r--r--. 1 nobody root 5.6K Nov 26 08:53 rhel-central-backup-20261126-085304.tar.gz

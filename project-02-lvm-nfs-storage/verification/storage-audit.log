@@ -1,0 +1,47 @@
+
+=== Block Devices ===
+NAME                    SIZE TYPE FSTYPE      MOUNTPOINT
+sda                      20G disk
+├─sda1                    1M part
+├─sda2                    1G part xfs         /boot
+└─sda3                   19G part LVM2_member
+  ├─rhel-root            17G lvm  xfs         /
+  └─rhel-swap             2G lvm  swap        [SWAP]
+sdb                      10G disk LVM2_member
+└─vg_storage-lv_shared   12G lvm  xfs         /srv/nfs/shared
+sdc                       5G disk LVM2_member
+└─vg_storage-lv_shared   12G lvm  xfs         /srv/nfs/shared
+sr0                    1024M rom
+=== LVM Stack (PV / VG / LV) ===
+  PV         VG         Fmt  Attr PSize   PFree
+  /dev/sda3  rhel       lvm2 a--  <19.00g    0
+  /dev/sdb   vg_storage lvm2 a--  <10.00g    0
+  /dev/sdc   vg_storage lvm2 a--   <5.00g 2.99g
+---
+  VG         #PV #LV #SN Attr   VSize   VFree
+  rhel         1   2   0 wz--n- <19.00g    0
+  vg_storage   2   1   0 wz--n-  14.99g 2.99g
+---
+  LV        VG         Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  root      rhel       -wi-ao---- <17.00g
+  swap      rhel       -wi-ao----   2.00g
+  lv_shared vg_storage -wi-ao----  12.00g
+=== Mounted XFS Filesystem ===
+Filesystem                       Type  Size  Used Avail Use% Mounted on
+/dev/mapper/vg_storage-lv_shared xfs    12G  267M   12G   3% /srv/nfs/shared
+=== Active NFS Exports ===
+/myshare        192.168.561.x.x(sync,wdelay,hide,no_subtree_check,sec=sys,rw,secure,root_squash,no_all_squash)
+/srv/nfs/shared
+                192.168.x.x/24(sync,wdelay,hide,no_subtree_check,sec=sys,rw,secure,root_squash,no_all_squash)
+=== Firewall Services ===
+cockpit dhcpv6-client mountd nfs rpc-bind ssh
+
+
+
+
+
+
+
+
+
+

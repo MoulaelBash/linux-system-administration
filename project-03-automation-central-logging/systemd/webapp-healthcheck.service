@@ -1,0 +1,7 @@
+[Unit]
+Description=Run Web App and NFS Mount Health Check
+After=network-online.target httpd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/webapp-healthcheck.sh

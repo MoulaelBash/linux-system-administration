@@ -1,0 +1,4 @@
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+# Run daily at 02:30 AM as root
+30 2 * * * root /usr/local/bin/central-nfs-backup.sh

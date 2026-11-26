@@ -1,0 +1,20 @@
+=== Host & Time Sync ===
+rhel-app.lab.local
+Reference ID    :  (flapping.cloudhive.net.za)
+Leap status     : Normal
+=== SELinux Mode ===
+Enforcing
+=== Active Firewall Rules ===
+public (default, active)
+  services: cockpit dhcpv6-client
+  ports: 2222/tcp 8080/tcp
+=== Effective SSH Hardening ===
+port 2222
+permitrootlogin no
+passwordauthentication no
+allowgroups webadmins
+=== Web Root SELinux Context & Permissions ===
+drwxrwsr-x. 2 opsadmin webadmins unconfined_u:object_r:httpd_sys_content_t:s0 24 Nov 23 16:10 /srv/webapp
+-rw-r--r--. 1 root webadmins unconfined_u:object_r:httpd_sys_content_t:s0 54 Nov 23 16:10 /srv/webapp/index.html
+=== HTTPD Service Status ===
+active

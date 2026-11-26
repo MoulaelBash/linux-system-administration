@@ -1,0 +1,1 @@
+%webadmins ALL=(root) /usr/bin/systemctl restart httpd, /usr/bin/systemctl reload httpd, /usr/bin/systemctl status httpd
